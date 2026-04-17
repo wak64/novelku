@@ -3,13 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CeritaKu - Novel Online</title>
+<title>Cerita - Novel Online</title>
 <style>
 body{background:#0b0b0b;color:#fff;font-family:Georgia,serif;margin:0}
 header{background:#111;padding:15px;text-align:center;font-size:20px}
 .container{max-width:800px;margin:auto;padding:20px}
-.chapter{background:#111;padding:15px;margin:12px 0;border-radius:10px;display:flex;justify-content:space-between}
+.chapter{background:#111;padding:15px;margin:12px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
 button{padding:8px 15px;background:#00f2fe;border:none;border-radius:20px;cursor:pointer}
+button:disabled{background:#555;cursor:not-allowed}
+.coming{color:#aaa;font-style:italic;animation:blink 1.5s infinite}
+
+@keyframes blink{
+ 0%{opacity:1}
+ 50%{opacity:0.4}
+ 100%{opacity:1}
+}
 .reader{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;padding:30px;overflow:auto}
 #content{max-width:800px;margin:auto;line-height:1.9}
 .nav{margin-top:20px;display:flex;justify-content:space-between}
@@ -17,7 +25,7 @@ button{padding:8px 15px;background:#00f2fe;border:none;border-radius:20px;cursor
 </head>
 <body>
 
-<header>📖 CeritaKu - by Elzz</header>
+<header>📖 Cerita - by Elzz</header>
 
 <div class="container">
 <button onclick="lanjutBaca()">📖 Lanjut Baca Terakhir</button>
@@ -25,6 +33,12 @@ button{padding:8px 15px;background:#00f2fe;border:none;border-radius:20px;cursor
 <div class="chapter">Bab 1<button onclick="openReader(1)">Baca</button></div>
 <div class="chapter">Bab 2<button onclick="openReader(2)">Baca</button></div>
 <div class="chapter">Bab 3<button onclick="openReader(3)">Baca</button></div>
+
+<!-- Coming Soon -->
+<div class="chapter">
+  <span>Bab 4 <span class="coming">(🚧 Coming Soon 🔥)</span></span>
+  <button disabled>⏳ Segera Hadir</button>
+</div>
 </div>
 
 <div class="reader" id="reader">
@@ -74,7 +88,13 @@ const stories = {
 <p>Indi tersenyum.</p>
 <p>Dunia kembali normal.</p>
 <p>Fredi kembali ke halte… tapi kali ini ia berjalan pergi.</p>
-<p>Dan akhirnya… ia benar-benar melanjutkan hidup.</p>`
+<p>Dan akhirnya… ia benar-benar melanjutkan hidup.</p>`,
+
+4:`<h2>Bab 4 - Coming Soon 🚧🔥</h2>
+<p>Cerita akan berlanjut... ⏳</p>
+<p>Fredi belum sepenuhnya bebas dari masa lalunya 🔒.</p>
+<p>Dan Indi... mungkin belum benar-benar pergi 👻.</p>
+<p><b>Tunggu kelanjutannya 🔥</b></p>`
 };
 
 function openReader(id){
@@ -90,7 +110,7 @@ function closeReader(){
 }
 
 function nextChapter(){
- if(currentChapter<3) openReader(currentChapter+1);
+ if(currentChapter<4) openReader(currentChapter+1);
 }
 
 function prevChapter(){
